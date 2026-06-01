@@ -1,0 +1,5 @@
+# config/prepare_math_2B.yaml
+# 为 Qwen3.5-2B 准备 MATH 数据
+model_path: /tmp/zxh/models/Qwen/Qwen3.5-2B
+data_dir: data
+max_length: 4096

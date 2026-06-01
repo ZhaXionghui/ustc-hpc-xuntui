@@ -1,0 +1,39 @@
+# Python 依赖包清单
+# 适用于 Qwen3.5-2B 昇腾910C LoRA 微调项目
+
+# ========== 核心依赖 ==========
+torch==2.9.0
+torch-npu==2.9.0
+transformers>=4.53.0
+peft==0.14.0
+datasets==2.19.0
+accelerate==0.30.0
+deepseek==0.1.0
+
+# ========== 工具库 ==========
+pyyaml>=6.0
+swanlab>=0.5.0          # 实验追踪（可选）
+tqdm>=4.66.3
+pandas>=2.0.0
+numpy>=1.24.0
+
+# ========== 昇腾专用 ==========
+# CANN 8.5.0 已预装（无需 pip 安装）
+# torch-npu 需要从华为官方下载 wheel
+
+# ========== 开发依赖（可选）==========
+# jupyter>=1.0.0
+# matplotlib>=3.7.0
+# seaborn>=0.12.0
+
+# ========== 安装说明 ==========
+# 1. 基础环境（华为昇腾910C 服务器）
+#    - Python 3.11.9
+#    - CANN 8.5.0
+#    - openEuler 24.03
+#
+# 2. 安装命令：
+#    pip install -r requirements.txt
+#
+# 3. 验证安装：
+#    python -c "import torch; import torch_npu; print('✅ Environment OK')"

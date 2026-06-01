@@ -1,0 +1,10 @@
+# config/eval_lora_2B_2node_4card.yaml
+# Qwen3.5-2B LoRA 微调后评测（MATH Hard，双机四卡训练产物）
+
+model_path: /tmp/zxh/models/Qwen/Qwen3.5-2B
+adapter_path: /tmp/zxh/output/qwen3.5-2B_lora_math_2node_8card/final
+npu_device: 0
+batch_size: 128
+output_dir: eval_results
+suffix: 2B_2node_8card_math_hard-alltargets-r32a64
+test_path: data/math_hard/test_level5.jsonl

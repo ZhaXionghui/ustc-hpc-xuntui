@@ -1,0 +1,9 @@
+# config/eval_math_hard_lora_2B_4card.yaml
+# Qwen3.5-2B LoRA 微调后评测（MATH Hard）
+model_path: /tmp/zxh/models/Qwen/Qwen3.5-2B
+adapter_path: /tmp/zxh/output/qwen3.5-2B_lora_math_4card/final
+batch_size: 32   # <-- 从 128 下调为单卡 16，避免 OOM
+max_new_tokens: 4096
+output_dir: eval_results
+suffix: 2B_4card_math_hard-alltargets-r32a64
+test_path: data/math_hard/test_level5.jsonl

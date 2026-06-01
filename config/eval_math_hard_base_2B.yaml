@@ -1,0 +1,8 @@
+# config/eval_math_hard_base_2B.yaml
+# Qwen3.5-9B Baseline（MATH Hard）
+model_path: /tmp/zxh/models/Qwen/Qwen3.5-2B
+batch_size: 32   # <-- 从 128 下调为单卡 16，避免 OOM
+max_new_tokens: 4096
+output_dir: eval_results
+suffix: 2B_4card_math_hard-alltargets-r32a64
+test_path: data/math_hard/test_level5.jsonl

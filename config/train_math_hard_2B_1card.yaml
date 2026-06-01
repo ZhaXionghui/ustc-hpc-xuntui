@@ -1,0 +1,45 @@
+# ==========================================
+# Qwen3.5-2B 快速验证
+# ==========================================
+
+# ── 模型 ──
+model_path: /tmp/zxh/models/Qwen/Qwen3.5-2B
+is_moe: false
+active_params: null          # Dense 模型无需设置
+
+# ── LoRA ──
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.05
+# lora_target: q_proj,k_proj,v_proj,o_proj
+lora_target: q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+
+# ── 数据 ──
+data_dir: data/math_train_tokenized
+max_length: 4096
+
+# ── 训练超参 ──
+epochs: 3
+batch_size: 2                # 单卡 96GB HBM：9B 模型约占用 18GB，剩余用于激活值
+grad_accum: 4               # 调整累积步数：2 × 4 × 1卡 = 8（全局不变）
+lr: 2e-4
+warmup_ratio: 0.03
+weight_decay: 0.01
+gradient_checkpointing: true  # 若开启，用约 20% 额外计算时间换 50%+ 显存节省
+
+# ── 输出 ──
+output_dir: /tmp/zxh/output/qwen3.5-2B_lora_math_1card
+log_dir: logs
+profiling_dir: profiling/qwen3.5-2B_lora_math_1card
+save_steps: 500
+log_steps: 10
+
+# ── DeepSpeed（单卡不需要） ──
+deepspeed: null
+
+# ── SwanLab 实验追踪 ──
+swanlab:
+  project: "qwen3.5-2B-math-hard-lora"
+  experiment_name: "math-hard-qwen3.5-2B-1card-lr2e-4-bs2-ep3"
+  mode: "cloud"                        # cloud（云端）/ local（离线）/ disabled（关闭）
+  description: "Math Lora 微调2B 快速实验"         # 实验描述（可选）
